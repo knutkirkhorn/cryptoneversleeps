@@ -1,6 +1,6 @@
 # cryptoneversleeps
 
-> DCA crypto bot that buys on weekends and Norwegian public holidays
+> DCA crypto bot that buys only on weekends and Norwegian public holidays
 
 It buys crypto of your desire using the [Firi API](https://developers.firi.com) and notifies on Discord when buys are made.
 
