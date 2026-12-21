@@ -1,8 +1,8 @@
 import {afterEach, expect, mock, spyOn, test} from 'bun:test';
 import {main} from './index.ts';
 
-const saturday = new Date(2026, 11, 19);
-const monday = new Date(2026, 11, 21);
+const saturday = new Date('2026-12-19');
+const monday = new Date('2026-12-21');
 const environment = {
 	FIRI_API_KEY: 'test-key',
 	DISCORD_WEBHOOK_URL: 'https://discord.invalid/webhook',
@@ -42,10 +42,18 @@ function mockRequests(available = 100) {
 
 afterEach(() => mock.restore());
 
-test('weekdays skip live runs before reading config', async () => {
+test('ordinary weekdays skip live runs before reading config', async () => {
 	const read = mock(readConfig);
 	await main([], monday, read, {});
 	expect(read).not.toHaveBeenCalled();
+});
+
+test('a weekday public holiday runs the buy plan', async () => {
+	const requests = mockRequests();
+	await main([], new Date('2026-12-25'), readConfig, environment);
+	expect(
+		requests.filter(request => request.url.endsWith('/orders')),
+	).toHaveLength(2);
 });
 
 test('dry run works offline without credentials even on weekends', async () => {
@@ -92,7 +100,7 @@ test('insufficient available NOK prevents all orders', async () => {
 
 test('exact available balance covers both bids and one notification', async () => {
 	const requests = mockRequests();
-	await main([], new Date(2026, 11, 20), readConfig, environment);
+	await main([], new Date('2026-12-20'), readConfig, environment);
 	expect(requests.map(request => new URL(request.url).pathname)).toEqual([
 		'/v2/balances',
 		'/v2/markets/BTCNOK/ticker',

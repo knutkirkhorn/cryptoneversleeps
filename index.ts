@@ -2,6 +2,7 @@ import BigNumber from 'bignumber.js';
 import {z} from 'zod';
 import {sendDiscordMessage} from './discord-messaging.ts';
 import {createOrder, getAvailableNok} from './firi.ts';
+import {isBuyDay} from './is-buy-day.ts';
 
 const marketBuysSchema = z
 	.array(
@@ -26,8 +27,8 @@ export async function main(
 	const isDryRun = arguments_.length === 1 && arguments_[0] === '--dry-run';
 	if (!isDryRun && arguments_.length > 0)
 		throw new Error('Usage: cryptoneversleeps [--dry-run]');
-	if (!isDryRun && date.getDay() !== 6 && date.getDay() !== 0) {
-		console.log('Not Saturday or Sunday, exiting...');
+	if (!isDryRun && !isBuyDay(date)) {
+		console.log('Not a weekend or Norwegian public holiday, exiting...');
 		return;
 	}
 
