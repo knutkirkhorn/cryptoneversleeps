@@ -1,4 +1,5 @@
 import {afterEach, expect, mock, spyOn, test} from 'bun:test';
+
 import {main} from './index.ts';
 
 const saturday = new Date(2026, 11, 19);
