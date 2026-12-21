@@ -1,6 +1,6 @@
 # cryptoneversleeps
 
-> DCA crypto bot that only buys on weekends
+> DCA crypto bot that buys only on weekends and Norwegian public holidays
 
 It buys crypto of your desire using the [Firi API](https://developers.firi.com) and notifies on Discord when buys are made.
 
@@ -25,13 +25,13 @@ docker run --rm --network none \
   cryptoneversleeps --dry-run
 ```
 
-The image excludes both configuration files. **Update existing cron jobs** to pass the environment file and mount the buy plan. Replace `/path/to/cryptoneversleeps` with the absolute project directory in `crontab -e`:
+The image excludes both configuration files. **Replace the weekend cron job with a single daily run** using the environment file and mounted buy plan. Replace `/path/to/cryptoneversleeps` with the absolute project directory in `crontab -e`:
 
 ```sh
-37 13 * * 0,6 docker run --rm --env-file /path/to/cryptoneversleeps/.env -v /path/to/cryptoneversleeps/buy-config.json:/usr/src/app/buy-config.json:ro cryptoneversleeps
+37 13 * * * docker run --rm --env-file /path/to/cryptoneversleeps/.env -v /path/to/cryptoneversleeps/buy-config.json:/usr/src/app/buy-config.json:ro cryptoneversleeps
 ```
 
-Each live weekend invocation can place real orders. Check Firi before retrying a failed run because earlier orders may have succeeded.
+The bot checks the date in `Europe/Oslo`. Each live invocation on a weekend or Norwegian public holiday can place real orders. Check Firi before retrying a failed run because earlier orders may have succeeded.
 
 ## Local development
 
