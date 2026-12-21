@@ -131,3 +131,4 @@ dist
 
 # Local config
 buy-config.json
+bin/

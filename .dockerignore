@@ -1,0 +1,7 @@
+*
+!package.json
+!bun.lock
+!index.ts
+!discord-messaging.ts
+!firi.ts
+!tsconfig.json
